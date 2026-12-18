@@ -13,11 +13,9 @@ import { Storage } from '@ionic/storage'
 export class LoginPage implements OnInit {
   public userLogin: User = {};
   private loading: any;
-  // private _storage: Storage | null = null;
 
   constructor(
     private router: Router,
-    //implementado
     private loadingCtrl: LoadingController,
     private tostCtrl: ToastController,
     private authService: AuthService,
@@ -29,12 +27,10 @@ export class LoginPage implements OnInit {
   // inicio login
   async login() {
     await this.presentLoading();
-    //try
     try {
       await this.authService.login(this.userLogin).then(response=>{
         this.storage.create();
         this.storage.set('email', response.user.email);
-        const fonn = this.storage.get('email');
       });
       this.router.navigate(['home']);
     } catch (error) {

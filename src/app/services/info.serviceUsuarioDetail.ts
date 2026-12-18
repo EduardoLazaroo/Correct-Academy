@@ -22,8 +22,8 @@ export class InfoServiceUsuarioDetail {
     this.infoCollection = this.afs.collection<Info>('Info');
   }
 
-  create(todo: userDetail) {
-    return this.afs.collection('usuarioDetail').add(todo);
+  create(detalhe: userDetail) {
+    return this.afs.collection('usuarioDetail').add(detalhe);
   }
 
   getUsuarioDetails() {
@@ -38,7 +38,7 @@ export class InfoServiceUsuarioDetail {
     this.afs.collection('usuarioDetail').doc(id).update(userDetail)
       .then(() => {
         this.router.navigate(['/todo-list']);
-      }).catch(error => console.log(error));;
+      }).catch(error => console.error(error));
   }
 
   delete(id: string) {

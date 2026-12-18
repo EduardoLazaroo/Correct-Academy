@@ -3,7 +3,7 @@ import { AngularFirestore, AngularFirestoreCollection } from '@angular/fire/comp
 import { Info } from '../interfaces/info';
 import { Router } from '@angular/router';
 
-export class TODO {
+export class PreferenciasTreino {
   perna: string;
   costas: string;
   peito: string;
@@ -22,8 +22,8 @@ export class InfoService {
     this.infoCollection = this.afs.collection<Info>('Info');
   }
 
-  create(todo: TODO) {
-    return this.afs.collection('tasks').add(todo);
+  create(preferencias: PreferenciasTreino) {
+    return this.afs.collection('tasks').add(preferencias);
   }
 
   getTasks() {
@@ -34,11 +34,11 @@ export class InfoService {
     return this.afs.collection('tasks').doc(id).valueChanges();
   }
 
-  update(id, todo: TODO) {
-    this.afs.collection('tasks').doc(id).update(todo)
+  update(id: string, preferencias: PreferenciasTreino) {
+    this.afs.collection('tasks').doc(id).update(preferencias)
       .then(() => {
         this.router.navigate(['/todo-list']);
-      }).catch(error => console.log(error));;
+      }).catch(error => console.error(error));
   }
 
   delete(id: string) {

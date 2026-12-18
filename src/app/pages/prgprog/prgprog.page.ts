@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
-import { InfoService, TODO } from 'src/app/services/info.service';
+import { InfoService, PreferenciasTreino } from 'src/app/services/info.service';
 
 @Component({
   selector: 'app-prgprog',
@@ -15,7 +15,7 @@ export class PrgprogPage implements OnInit {
   costas: string;
   peito: string;
   aerobico: string;
-  valores: TODO;
+  valores: PreferenciasTreino;
 
   constructor(
     private router: Router,
@@ -46,7 +46,7 @@ export class PrgprogPage implements OnInit {
       aerobico: this.aerobico
     }
 
-    this.infoService.create(this.valores).then(() => {}).catch(error => console.log(error));
+    this.infoService.create(this.valores).catch(error => console.error(error));
   }
 
   async menssageConfirm() {

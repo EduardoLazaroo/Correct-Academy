@@ -4,7 +4,6 @@ import { User } from 'src/app/interfaces/user';
 import { AuthService } from 'src/app/services/auth.service';
 import { InfoServiceUsuarioDetail, userDetail } from 'src/app/services/info.serviceUsuarioDetail';
 import { LoadingController, ToastController } from '@ionic/angular';
-import { InfoService, TODO } from 'src/app/services/info.service';
 
 @Component({
   selector: 'app-cadastro',
@@ -26,13 +25,10 @@ export class CadastroPage implements OnInit {
     private tostCtrl: ToastController,
     private authService: AuthService,
     private InfoServiceUsuarioDetail: InfoServiceUsuarioDetail,
-    private infoService: InfoService,
-
   ) { }
 
   ngOnInit() {
   }
-  // inicio registro - cadastro
   async register() {
 
     this.userDetail = {
@@ -47,8 +43,7 @@ export class CadastroPage implements OnInit {
 
       await this.authService.register(this.userRegister).then((response)=>{
         if(response.additionalUserInfo.isNewUser == true){
-          this.InfoServiceUsuarioDetail.create(this.userDetail).then((response) => {
-          }).catch(error => console.log(error));
+          this.InfoServiceUsuarioDetail.create(this.userDetail).catch(error => console.error(error));
         }
       });
 

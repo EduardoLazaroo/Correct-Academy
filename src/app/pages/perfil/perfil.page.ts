@@ -1,6 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { InfoService} from 'src/app/services/info.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
 import { InfoServiceUsuarioDetail } from 'src/app/services/info.serviceUsuarioDetail';
 import { Router } from '@angular/router';
 import { Storage } from '@ionic/storage';
@@ -19,18 +17,14 @@ interface userDetail {
 })
 
 export class PerfilPage implements OnInit {
- /* perguntasForm: FormGroup;
-  Tasks: TODO[];*/
   userLogged: userDetail;
   constructor(
     private router: Router,
     private infoServiceUsuarioDetail: InfoServiceUsuarioDetail,
     private storage: Storage,
-    /*private infoService: InfoService,
-    private formBuilder: FormBuilder*/
   ) { }
 
-  dpsEuvejo(email){
+  carregarDetalhesUsuario(email: string) {
     this.infoServiceUsuarioDetail.getUsuarioDetails()
     .subscribe((usersDetail) =>{
       return usersDetail.forEach((changes) =>{
@@ -44,8 +38,6 @@ export class PerfilPage implements OnInit {
             nomeCompleto: changesMatch.nomeCompleto,
             
           }
-        }else{
-          console.log('Nenhum detalhe de usuário encontrado.')
         }
       })
     });
@@ -53,22 +45,9 @@ export class PerfilPage implements OnInit {
   async ngOnInit() {
     this.storage.create();
     await this.storage.get('email').then((val)=>{
-      this.dpsEuvejo(val);
+      this.carregarDetalhesUsuario(val);
     });
   }
   
-  /*todoList() {
-    this.infoService.getTasks()
-    .subscribe((data) => {
-      console.log(data)
-    })
-  }
-
-  remove(id) {
-    console.log(id)
-    if (window.confirm('Are you sure?')) {
-      this.infoService.delete(id)
-    }
-  } */
 
 }

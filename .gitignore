@@ -29,3 +29,6 @@ npm-debug.log*
 /platforms
 /plugins
 /www
+
+# Configuração do Firebase com credenciais (use src/environments/firebase.config.example.ts como modelo)
+src/environments/firebase.config.ts

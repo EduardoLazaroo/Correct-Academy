@@ -8,7 +8,7 @@ const routes: Routes = [
   { path: 'loader', loadChildren: () => import('./pages/loader/loader.module').then(m => m.LoaderPageModule)},
   { path: 'login', loadChildren: () => import('./pages/login/login.module').then(m => m.LoginPageModule)},
   { path: 'cadastro', loadChildren: () => import('./pages/cadastro/cadastro.module').then(m => m.CadastroPageModule)},
-  { path: 'home', loadChildren: () => import('./Pages/home/home.module').then(m => m.HomePageModule), canActivate: [AuthGuard] },
+  { path: 'home', loadChildren: () => import('./pages/home/home.module').then(m => m.HomePageModule), canActivate: [AuthGuard] },
   { path: 'prgprog', loadChildren: () => import('./pages/prgprog/prgprog.module').then(m => m.PrgprogPageModule), canActivate: [AuthGuard] },
   { path: 'perfil', loadChildren: () => import('./pages/perfil/perfil.module').then(m => m.PerfilPageModule), canActivate: [AuthGuard] },
   { path: 'comment', loadChildren: () => import('./pages/comment/comment.module').then(m => m.CommentPageModule), canActivate: [AuthGuard] },

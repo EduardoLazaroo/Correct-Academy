@@ -9,7 +9,7 @@ export class CommentPage implements OnInit {
 
   constructor() { }
   openLink1(){
-    window.open('https://www.linkedin.com/in/eduardo-lazaro666/');
+    window.open('https://www.linkedin.com/in/eduardo-lazaroo/');
   }
   openGit1(){
     window.open('https://github.com/Eduardo-Lazaro');
